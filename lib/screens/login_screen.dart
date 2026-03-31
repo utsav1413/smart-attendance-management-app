@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'instructor_home.dart';
+import 'student_home.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -50,7 +52,10 @@ class LoginScreen extends StatelessWidget {
                   icon: Icons.school_rounded,
                   color: const Color(0xFF6366F1),
                   onTap: () {
-                    // Navigate to Instructor Screen
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const InstructorHomeScreen()),
+                    );
                   },
                 ),
                 const SizedBox(height: 16),
@@ -61,7 +66,10 @@ class LoginScreen extends StatelessWidget {
                   icon: Icons.person_pin_circle_rounded,
                   color: const Color(0xFFEC4899),
                   onTap: () {
-                    // Navigate to Student Screen
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const StudentHomeScreen()),
+                    );
                   },
                 ),
                 const Spacer(),
