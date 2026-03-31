@@ -4,6 +4,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import '../models/session.dart';
+import '../services/database_service.dart';
 
 class StudentHomeScreen extends StatefulWidget {
   const StudentHomeScreen({super.key});
@@ -47,7 +48,8 @@ class _StudentHomeScreenState extends State<StudentHomeScreen> {
             return;
           }
 
-          // 3. Attendance Success
+          // 3. Attendance Success & Local Persistence
+          await DatabaseService().saveAttendance(session);
           _showSuccess(session.title);
         } catch (e) {
           _showError('Invalid QR Code.');
